@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head><title>Crypto Wallet</title></head>
+<body>
+    <h1>Wallet Balance: <span id="balance"></span> BTC</h1>
+    <input id="amount" placeholder="Amount to send"><button onclick="send()">Send</button>
+    <script>
+        fetch('/balance').then(res => res.json()).then(data => document.getElementById('balance').innerText = data.balance);
+        function send() {
+            const amount = document.getElementById('amount').value;
+            fetch('/send', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({amount: parseFloat(amount)})}).then(res => res.json()).then(data => alert(data.success ? 'Sent!' : 'Insufficient balance'));
+        }
+    </script>
+</body>
+</html>
